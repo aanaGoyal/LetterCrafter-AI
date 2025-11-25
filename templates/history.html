@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}History - LetterCrafter AI{% endblock %}
+
+{% block content %}
+<div class="history-container">
+    <h2>Generation History</h2>
+    
+    <div id="history-list" class="history-list">
+        <!-- History items will be dynamically inserted here -->
+    </div>
+    
+    <div id="empty-state" class="empty-state" style="display: none;">
+        <p>📭 No letters generated yet</p>
+        <p class="empty-state-subtitle">Start by creating your first letter!</p>
+        <a href="/" class="btn btn-primary">Create Letter</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Load and display history on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        loadHistory();
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}LetterCrafter AI - Home{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <p class="subtitle">✨ Craft perfect letters in seconds with AI-powered writing assistance</p>
+</div>
+
+<div class="form-container">
+    <form id="letter-form">
+        <div class="form-group">
+            <label for="letter-type">Select Letter Type</label>
+            <select id="letter-type" name="letter_type" required>
+                <option value="">-- Choose a letter type --</option>
+                
+                <optgroup label="📝 Formal Letters">
+                    {% for key, template in templates.items() %}
+                        {% if template.tone == 'formal' %}
+                        <option value="{{ key }}">{{ template.name }}</option>
+                        {% endif %}
+                    {% endfor %}
+                </optgroup>
+                
+                <optgroup label="💌 Informal Letters">
+                    {% for key, template in templates.items() %}
+                        {% if template.tone == 'informal' %}
+                        <option value="{{ key }}">{{ template.name }}</option>
+                        {% endif %}
+                    {% endfor %}
+                </optgroup>
+                
+                <optgroup label="✍️ Custom">
+                    {% for key, template in templates.items() %}
+                        {% if template.tone == 'custom' %}
+                        <option value="{{ key }}">{{ template.name }}</option>
+                        {% endif %}
+                    {% endfor %}
+                </optgroup>
+            </select>
+        </div>
+
+        <div id="dynamic-fields">
+            <!-- Dynamic form fields will be inserted here -->
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="submit-btn">
+            <span class="btn-text">Generate Letter</span>
+            <span class="loading-spinner" style="display: none;">⏳</span>
+        </button>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Pass templates configuration to JavaScript
+    const TEMPLATES_CONFIG = {{ templates|tojson }};
+</script>
+{% endblock %}

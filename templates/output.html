@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Generated Letter - LetterCrafter AI{% endblock %}
+
+{% block content %}
+<div class="output-container">
+    <div class="letter-card">
+        <div id="letter-content" class="letter-content">
+            <!-- Letter content will be displayed here -->
+        </div>
+    </div>
+    
+    <div class="action-buttons">
+        <button id="copy-btn" class="btn btn-secondary">
+            📋 Copy to Clipboard
+        </button>
+        <button id="download-pdf-btn" class="btn btn-primary">
+            📄 Download PDF
+        </button>
+        <button id="regenerate-btn" class="btn btn-secondary">
+            🔄 Regenerate
+        </button>
+        <button id="back-btn" class="btn btn-outline">
+            ← Go Back
+        </button>
+    </div>
+    
+    <div id="confirmation-message" class="confirmation-message" style="display: none;">
+        ✓ Copied to clipboard!
+    </div>
+    
+    <div id="loading-indicator" class="loading-indicator" style="display: none;">
+        <div class="spinner"></div>
+        <p>Generating letter...</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Load letter content when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        const letterData = sessionStorage.getItem('currentLetter');
+        
+        if (letterData) {
+            try {
+                const data = JSON.parse(letterData);
+                const letterContent = document.getElementById('letter-content');
+                
+                if (letterContent && data.content) {
+                    letterContent.textContent = data.content;
+                } else {
+                    letterContent.innerHTML = '<p style="color: var(--text-secondary);">No letter content found. Please generate a letter first.</p>';
+                }
+            } catch (error) {
+                console.error('Error loading letter:', error);
+                document.getElementById('letter-content').innerHTML = '<p style="color: var(--danger-color);">Error loading letter content.</p>';
+            }
+        } else {
+            document.getElementById('letter-content').innerHTML = '<p style="color: var(--text-secondary);">No letter content found. Please <a href="/">generate a letter</a> first.</p>';
+        }
+    });
+</script>
+{% endblock %}
